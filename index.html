@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>節奏派對燈 AI 助教</title>
+<title>節奏派對燈卡關小幫手</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
@@ -12,7 +12,7 @@
 <body>
 <header class="board">
   <div class="top">
-    <a class="brand" href="#home">節奏派對燈 AI 助教</a>
+    <a class="brand" href="#home">節奏派對燈卡關小幫手</a>
     <label class="who">我的代號 <input id="sid" maxlength="20" placeholder="例如 901-12" autocomplete="off"></label>
   </div>
   <nav class="main" aria-label="主要導覽">
@@ -39,11 +39,10 @@
       <ul class="rules">
         <li><b>卡關不加分，一次成功也不吃虧。</b>每一條路都能留下好證據。</li>
         <li><b>看了幾層提示都不扣分。</b>提示只是讓老師知道你需要多少幫忙。</li>
-        <li><b>以實測為準。</b>AI 和提示都可能出錯，採納或排除都要有量測或比對的理由。</li>
+        <li><b>以實測為準。</b>提示是老師依上課內容整理的常見原因，不一定就是你遇到的問題；採納或排除都要有量測或比對的理由。</li>
       </ul>
       <details><summary>怎樣算做得好？（四個向度）</summary><div class="scroll" id="rub-home"></div></details>
     </div>
-    <p class="note" id="capline">正在確認 AI 助教是否可用…</p>
   </main>
 </section>
 
@@ -61,7 +60,7 @@
 
 <main id="v-help" class="view" hidden>
   <h2>卡關求助</h2>
-  <p class="lead">除錯求助階梯：自檢 → 分層提示／AI 助教 → 同儕互檢 → 老師。提示一層一層打開：先觀察、再猜原因、最後動手驗證。答案要靠你量出來。</p>
+  <p class="lead">除錯求助階梯：自檢 → 分層提示 → 同儕互檢 → 老師。提示一層一層打開：先觀察、再猜原因、最後動手驗證。答案要靠你量出來。</p>
   <div class="narrow">
     <div class="card" id="h1">
       <h3>第一步　認識問題</h3>
@@ -95,7 +94,7 @@
 
 <main id="v-peer" class="view" hidden>
   <h2>小助教紀錄</h2>
-  <p class="lead">你的作品一次就成功了？試著用「問問題」的方式帶同學找原因，不要直接幫他修。好的小助教就像好的 AI 助教。</p>
+  <p class="lead">你的作品一次就成功了？試著用「問問題」的方式帶同學找原因，不要直接幫他修。好的小助教就像分層提示：先問他看到什麼，再問他懷疑什麼，最後一起量測確認。</p>
   <div class="card narrow">
     <div class="grid2">
       <label class="fl">協助的同學代號<input id="p-peer" autocomplete="off"></label>
@@ -116,7 +115,7 @@
   <div class="card narrow">
     <h3>期末反思</h3>
     <label class="fl">這次實作中，我遇到或診斷過最重要的一個問題是什麼？我怎麼找到原因？<textarea id="r1"></textarea></label>
-    <label class="fl">我怎麼判斷 AI 或提示的建議可不可信？舉一個採納或不採納的例子。<textarea id="r2"></textarea></label>
+    <label class="fl">我怎麼判斷提示或同學的建議對不對？舉一個採納或不採納的例子。<textarea id="r2"></textarea></label>
     <label class="fl">下次做電子電路時，我的排查順序會是什麼？<textarea id="r3"></textarea></label>
     <div class="row"><button class="btn" id="r-save">存入反思</button></div>
   </div>
@@ -129,7 +128,7 @@
   </div>
 </main>
 
-<footer>生活科技｜節奏派對燈｜請使用代號，不要輸入真實姓名或個人資料。AI 的建議可能出錯，一律以實測為準。</footer>
+<footer>生活科技｜節奏派對燈｜請使用代號，不要輸入真實姓名或個人資料。提示與建議一律以實測為準。</footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="data.js"></script>
 <script src="core.js"></script>

@@ -72,7 +72,7 @@ const LESSONS = [
 <tr><td>4 元件接腳接錯</td><td>LED、麥克風、電容有正負極，電晶體有三個腳位，接錯就無法運作。</td><td>核對電路圖逐一檢查腳位；LED 腳剪掉了，可以從內部金屬片大小或外殼形狀判斷極性。</td></tr>
 <tr><td>5 接點銲接不確實</td><td>銲錫沒有包覆接腳與金屬環，看似導通，其實是斷路（空銲）。</td><td>用三用電錶逐一檢查銲點；每銲完一個元件就輕晃檢查是否牢固。</td></tr>
 <tr><td>6 銲錫過多造成短路</td><td>孔洞密集，銲錫太多可能意外接通其他銲點。</td><td>逐一檢查銲點是否意外導通；用電烙鐵加熱，再以吸錫器吸除後重銲。</td></tr></tbody></table></div>` },
-      { h: "檢查電路能不能正常運作", b: `<div class="grid2"><div class="path"><h3><i class="dot ok"></i>可以正常運作</h3><p>協助其他同學一起完成測試與修正：到 <a href="#peer">小助教</a> 記錄你怎麼用「問問題」帶同學找原因，再挑戰一題 <a href="#clinic">故障診斷</a>。</p></div><div class="path"><h3><i class="dot"></i>無法正常運作</h3><p>判斷是哪一種功能問題，照著除錯求助階梯一步一步來：</p><ol class="steps-sm"><li><b>自檢</b>：先對照上面的六種問題檢查。</li><li><b>分層提示／AI 助教</b>：到 <a href="#help" data-stage="board">卡關求助</a>，從觀察、診斷到驗證。</li><li><b>同儕互檢</b>：請小助教一起看。</li><li><b>老師介入</b>：帶著你的紀錄找老師。</li></ol></div></div><div class="stop" style="margin-top:12px">元件發燙、有焦味或冒煙：立刻關掉開關、取下電池，舉手找老師。</div>` }
+      { h: "檢查電路能不能正常運作", b: `<div class="grid2"><div class="path"><h3><i class="dot ok"></i>可以正常運作</h3><p>協助其他同學一起完成測試與修正：到 <a href="#peer">小助教</a> 記錄你怎麼用「問問題」帶同學找原因，再挑戰一題 <a href="#clinic">故障診斷</a>。</p></div><div class="path"><h3><i class="dot"></i>無法正常運作</h3><p>判斷是哪一種功能問題，照著除錯求助階梯一步一步來：</p><ol class="steps-sm"><li><b>自檢</b>：先對照上面的六種問題檢查。</li><li><b>分層提示</b>：到 <a href="#help" data-stage="board">卡關求助</a>，從觀察、診斷到驗證。</li><li><b>同儕互檢</b>：請小助教一起看。</li><li><b>老師介入</b>：帶著你的紀錄找老師。</li></ol></div></div><div class="stop" style="margin-top:12px">元件發燙、有焦味或冒煙：立刻關掉開關、取下電池，舉手找老師。</div>` }
     ],
     sheet: ["為什麼元件布置圖和佈線圖的方向是相反的？", "銲接時，你怎麼判斷一個銲點銲得好不好？", "通電測試前，你會先檢查哪三件事？為什麼是這三件？"],
     quiz: [

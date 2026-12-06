@@ -2,7 +2,6 @@
 {
 let me = LS.get("ppl-me", { sid: "" }); if (!me || typeof me !== "object") me = { sid: "" };
 let recs = LS.get("ppl-recs", []); if (!Array.isArray(recs)) recs = [];
-const cap = { sample: null };
 const mine = () => recs.filter(r => r.sid === me.sid);
 
 function needSid() { toast("請先在上方輸入你的代號", true); $("#sid").focus(); }
@@ -176,7 +175,7 @@ $("#ck-body").addEventListener("change", e => { if (e.target.name === "pw-res") 
 
 /* ---------- 卡關求助 ---------- */
 const H = {}, HS = { stage: null };
-function resetH() { Object.assign(H, { on: false, lv: 0, maxLv: 0, obs: "", hyps: [], cur: null, ai: [], last: null, dangerOk: false }); }
+function resetH() { Object.assign(H, { on: false, lv: 0, maxLv: 0, obs: "", hyps: [], cur: null, dangerOk: false }); }
 resetH();
 function fillSyms() { const st = STAGE($("#h-stage").value); $("#h-sym").innerHTML = st.syms.map(s => `<option value="${s.id}">${s.name}</option>`).join(""); }
 $("#h-stage").innerHTML = STAGES.map(s => `<option value="${s.id}">${s.name}</option>`).join("");
@@ -206,7 +205,7 @@ $("#h-start").onclick = () => {
 function drawH2() {
   const s = symNow(), box = $("#h2");
   if (s.danger && !H.dangerOk) {
-    box.innerHTML = `<div class="stop">安全第一：立刻關掉開關、取下電池，舉手請老師處理。不要自己繼續測試，也不要先問 AI。</div><div class="row"><button class="btn" id="h-dok">老師已處理，繼續記錄原因</button></div>`;
+    box.innerHTML = `<div class="stop">安全第一：立刻關掉開關、取下電池，舉手請老師處理。不要自己繼續測試。</div><div class="row"><button class="btn" id="h-dok">老師已處理，繼續記錄原因</button></div>`;
     $("#h-dok").onclick = () => { H.dangerOk = true; drawH2(); };
     return;
   }
@@ -217,15 +216,14 @@ function drawH2() {
     h += `<div class="layer"><h3>第二層｜診斷提示</h3><p class="note">可能的原因，依「最常見、最容易先查」排列。選一個你最懷疑的。</p>`
       + (H.hyps.length ? `<ul class="log">${H.hyps.map(x => `<li><span class="tag ${x.v === "成立" ? "ok" : "warn"}">${x.v === "成立" ? "假設成立" : "已排除"}</span> ${esc(x.c)}：${esc(x.test)}</li>`).join("")}</ul>` : "")
       + s.causes.map((c, i) => { const o = out.includes(c.c); return `<label class="cause${o ? " out" : ""}"><input type="radio" name="h-c" value="${i}" ${o ? "disabled" : ""} ${H.cur && H.cur.i === i ? "checked" : ""}><b>${esc(c.c)}</b><small>${esc(c.w)}</small></label>`; }).join("")
-      + (allOut ? `<div class="calc warn">提示庫列出的原因都排除了。把你的觀察與量測帶去問小助教或老師，或問下面的 AI 助教還有什麼可能。<div class="row"><button class="btn sm" id="h-skip">先記錄目前的進度</button></div></div>` : `<label class="fl">我為什麼最懷疑它？<textarea id="h-why">${esc(H.cur?.why || "")}</textarea></label>${H.lv === 2 ? `<div class="row"><button class="btn sm" id="h-to3">打開驗證提示</button><span class="note" id="h-m2"></span></div>` : ""}`)
+      + (allOut ? `<div class="calc warn">提示庫列出的原因都排除了。提示庫只列出常見的原因，你的問題可能比較特別。把你的觀察與量測帶去問小助教或老師。<div class="row"><button class="btn sm" id="h-skip">先記錄目前的進度</button></div></div>` : `<label class="fl">我為什麼最懷疑它？<textarea id="h-why">${esc(H.cur?.why || "")}</textarea></label>${H.lv === 2 ? `<div class="row"><button class="btn sm" id="h-to3">打開驗證提示</button><span class="note" id="h-m2"></span></div>` : ""}`)
       + (found && H.lv === 2 ? `<p class="note">已找到原因，可以到下方記錄修正；也可以再驗證其他原因。</p>` : "") + `</div>`;
   }
   if (H.lv >= 3 && H.cur) {
     const c = s.causes[H.cur.i];
     h += `<div class="layer"><h3>第三層｜驗證提示</h3><p><b>怎麼確認「${esc(c.c)}」：</b>${esc(c.v)}</p><label class="fl">我實際做了什麼檢查？結果是什麼？（寫出數據或看到的情形）<textarea id="h-test"></textarea></label><div class="choice"><label><input type="radio" name="h-v" value="成立">假設成立，找到原因了</label><label><input type="radio" name="h-v" value="排除">排除這個原因</label></div><div class="row"><button class="btn sm" id="h-rec">記錄這次驗證</button><span class="note" id="h-m3"></span></div></div>`;
   }
-  box.innerHTML = h + `<div id="ai-wrap">${aiInner()}</div>`;
-  bindAI();
+  box.innerHTML = h;
   $("#h-obs").addEventListener("input", e => { H.obs = e.target.value; });
   if ($("#h-to2")) $("#h-to2").onclick = () => { if (H.obs.trim().length < 4) { $("#h-m1").textContent = "先寫下你觀察到的現象。"; return; } H.lv = 2; H.maxLv = Math.max(H.maxLv, 2); drawH2(); };
   if ($("#h-to3")) $("#h-to3").onclick = () => {
@@ -241,58 +239,11 @@ function drawH2() {
     if (v === "成立") { $("#h3").hidden = false; $("#h3").scrollIntoView({ behavior: "smooth" }); }
   };
 }
-function aiInner() {
-  const L = LAYERS[Math.min(Math.max(H.lv, 1), 3) - 1];
-  if (!cap.sample) return `<div class="ai"><h3>AI 助教</h3><p class="note">${inClaude ? "這個頁面目前無法使用 AI 助教，上面的分層提示仍然可以用。" : "目前沒有開啟 AI 助教；上面的分層提示可以照常使用，也可以找小助教或老師。"}</p></div>`;
-  return `<div class="ai"><h3>問 AI 助教（${L}層）</h3><p class="note">AI 只會在「${L}」這一層追問你、給方向，不會直接說哪裡錯。它看不到你的電路，可能出錯。</p>
-<label class="fl">我想問…<textarea id="ai-q" placeholder="例如：我量到 2.9 V，LED 還是不亮，下一步要看哪裡？"></textarea></label><div class="row"><button class="btn sm" id="ai-go">送出問題</button></div><div class="ai-out" id="ai-out"></div>
-<div id="ai-j" hidden><div class="choice"><label><input type="radio" name="ai-j" value="採納">我採納</label><label><input type="radio" name="ai-j" value="不採納">我不採納</label><label><input type="radio" name="ai-j" value="還不確定">還不確定</label></div><label class="fl">為什麼？（引用規格、圖面或實測）<input id="ai-r" autocomplete="off"></label><div class="row"><button class="btn ghost sm" id="ai-save">記下我的判斷</button><span class="note" id="ai-m"></span></div></div>
-<p class="note" id="ai-n">${H.ai.length ? `已記下 ${H.ai.length} 則 AI 對話與你的判斷。` : ""}</p></div>`;
-}
-function bindAI() {
-  if ($("#ai-go")) $("#ai-go").onclick = askAI;
-  if ($("#ai-save")) $("#ai-save").onclick = () => {
-    const j = $('input[name="ai-j"]:checked')?.value, r = $("#ai-r").value.trim();
-    if (!H.last || !j || r.length < 4) { $("#ai-m").textContent = "選擇你的判斷，並寫下理由。"; return; }
-    H.ai.push({ ...H.last, j, r }); H.last = null; $("#ai-j").hidden = true; $("#ai-r").value = ""; $("#ai-q").value = ""; $("#ai-out").textContent = "";
-    $$('input[name="ai-j"]').forEach(x => { x.checked = false; });
-    $("#ai-n").textContent = `已記下 ${H.ai.length} 則 AI 對話與你的判斷。`;
-  };
-}
-async function askAI() {
-  const q = $("#ai-q").value.trim(); if (!q) return;
-  const s = symNow(), L = LAYERS[Math.min(Math.max(H.lv, 1), 3) - 1], out = $("#ai-out"), btn = $("#ai-go");
-  const rule = { 觀察: "只問學生「看到了什麼」，引導他把現象描述得更具體（哪一顆、什麼時候、量到多少）。", 診斷: "請學生比較兩個可能原因，說出他懷疑哪一個、為什麼；不要替他決定。", 驗證: "只建議一個具體可做的檢查步驟（用什麼檔位、量哪兩點、看哪裡），不要說出結論。" }[L];
-  const prompt = `你是國中九年級生活科技課「節奏派對燈」的 AI 助教，角色是鷹架，不是答題機。
-現在是「${L}」層提示。${rule}
-規則：
-1. 全部使用繁體中文，國中生聽得懂，100 字以內，最多兩個問題或一個步驟。
-2. 不要直接說出故障原因，也不要給完整接線答案；你看不到實體電路，資訊不足時要說明。
-3. 如果學生提到發燙、焦味、冒煙或電池變形，只回答：「請立刻關掉開關、取下電池並找老師。」
-4. 最後提醒學生用實測確認你的建議。
-${KB}
-【學生資料】
-階段：${STAGE($("#h-stage").value).name}；現象：${s.name}
-描述：${$("#h-desc").value.trim()}
-電池電壓：${$("#h-volt").value.trim() || "未量"}；已檢查：${checkedList().join("、") || "未勾選"}
-觀察：${H.obs || "（尚未填）"}
-已驗證：${H.hyps.map(h => `${h.c}→${h.v}（${h.test}）`).join("；") || "無"}
-【學生的問題】
-${q}`;
-  btn.disabled = true; out.textContent = "AI 助教思考中…";
-  try {
-    const res = await cap.sample(prompt, { onText: ({ text }) => { out.textContent = text; } });
-    out.textContent = res.text; H.last = { lv: L, q, a: res.text }; $("#ai-j").hidden = false;
-  } catch (e) {
-    out.textContent = e && e.code === "rate_limited" ? "問得太頻繁了，請等一下再問。" : e && e.code === "not_granted" ? "這個頁面目前不能使用 AI 助教，請改用上面的分層提示。" : "AI 助教暫時無法回答，請改用分層提示或問老師。";
-  }
-  btn.disabled = false;
-}
 $("#h-save").onclick = () => {
   const fix = $("#h-fix").value.trim(), re = $('input[name="h-re"]:checked')?.value, ref = $("#h-ref").value.trim();
   if (!fix || !re || ref.length < 6) { $("#h-smsg").textContent = "請填修正方式、再測結果與反思。"; return; }
   const s = symNow(), st = STAGE($("#h-stage").value), desc = $("#h-desc").value.trim();
-  const r = addRec("help", { stage: st.id, stageName: st.name, sym: s.id, symName: s.name, desc, descQ: descQ(desc).score, volt: $("#h-volt").value.trim(), done: checkedList(), obs: H.obs, hyps: H.hyps, ai: H.ai, lv: H.maxLv, fix, retest: re, reflect: ref });
+  const r = addRec("help", { stage: st.id, stageName: st.name, sym: s.id, symName: s.name, desc, descQ: descQ(desc).score, volt: $("#h-volt").value.trim(), done: checkedList(), obs: H.obs, hyps: H.hyps, lv: H.maxLv, fix, retest: re, reflect: ref });
   if (!r) return;
   ["#h-desc", "#h-volt", "#h-fix", "#h-ref"].forEach(id => { $(id).value = ""; });
   $$("#h-done input, input[name='h-re']").forEach(x => { x.checked = false; });
@@ -398,10 +349,5 @@ $("#m-out").onclick = () => {
 
 /* ---------- 啟動 ---------- */
 route();
-(async () => {
-  const [s, dl] = await Promise.all(["sample", "downloads"].map(use));
-  cap.sample = s; dlCap.dl = dl;
-  $("#capline").textContent = s ? "AI 助教：可以使用。卡關求助的每一層提示都能再追問 AI。" : "AI 助教目前沒有開啟；課程單元、分層提示、檢核站與挑戰都可以照常使用。";
-  if ($("#ai-wrap")) { $("#ai-wrap").innerHTML = aiInner(); bindAI(); }
-})();
+use("downloads").then(dl => { dlCap.dl = dl; });
 }
