@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>節奏派對燈 AI 助教</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="board">
+  <div class="top">
+    <a class="brand" href="#home">節奏派對燈 AI 助教</a>
+    <label class="who">我的代號 <input id="sid" maxlength="20" placeholder="例如 901-12" autocomplete="off"></label>
+  </div>
+  <nav class="main" aria-label="主要導覽">
+    <a href="#home">首頁</a><a href="#learn">課程單元</a><a href="#check">檢核站</a><a href="#help">卡關求助</a><a href="#clinic">故障診斷挑戰</a><a href="#peer">小助教</a><a href="#mine">我的歷程</a>
+  </nav>
+</header>
+
+<section id="v-home" class="view">
+  <div class="board hero"><div class="hero-in">
+    <h1><span class="silk">卡關有人陪，</span><span class="silk">沒卡關也有挑戰</span></h1>
+    <p class="silk">從單元一一路做到作品發表。點一個銲點進入那一站，每完成一站，派對燈就多亮一顆。</p>
+    <div class="map" id="map"></div>
+  </div></div>
+  <main>
+    <h2>沒卡關也不吃虧</h2>
+    <p class="lead">老師看的是你「怎麼找問題、怎麼確認」，不是你有沒有遇到問題。每個人都會留下同樣分量的證據，只是來源不同：</p>
+    <div class="grid3">
+      <div class="path"><h3><i class="dot cu"></i>每個人：檢核站</h3><p>銲接前與通電前，用量測與比對留下證據。一次就成功的同學，要說明「為什麼它會正常」。</p></div>
+      <div class="path"><h3><i class="dot"></i>每個人：故障診斷挑戰</h3><p>同一套故障病例，大家在相同條件下排查。至少完成 1 題。</p></div>
+      <div class="path"><h3><i class="dot ok"></i>看你的情況：卡關或小助教</h3><p>真的卡關，就留下自己作品的除錯紀錄；一次成功，就當小助教帶同學除錯，或再挑戰 1 題。</p></div>
+    </div>
+    <div class="card" style="margin-top:18px">
+      <h3>給你的三個承諾</h3>
+      <ul class="rules">
+        <li><b>卡關不加分，一次成功也不吃虧。</b>每一條路都能留下好證據。</li>
+        <li><b>看了幾層提示都不扣分。</b>提示只是讓老師知道你需要多少幫忙。</li>
+        <li><b>以實測為準。</b>AI 和提示都可能出錯，採納或排除都要有量測或比對的理由。</li>
+      </ul>
+      <details><summary>怎樣算做得好？（四個向度）</summary><div class="scroll" id="rub-home"></div></details>
+    </div>
+    <p class="note" id="capline">正在確認 AI 助教是否可用…</p>
+  </main>
+</section>
+
+<main id="v-learn" class="view" hidden>
+  <div class="segs" id="l-tabs" role="tablist" aria-label="課程單元"></div>
+  <div id="l-body"></div>
+</main>
+
+<main id="v-check" class="view" hidden>
+  <h2>檢核站</h2>
+  <p class="lead">每個人都會經過的三個檢查點。不是卡關才來，而是每一站都留下你「怎麼確認」的證據。</p>
+  <div class="segs" id="ck-tabs"></div>
+  <div id="ck-body" class="narrow"></div>
+</main>
+
+<main id="v-help" class="view" hidden>
+  <h2>卡關求助</h2>
+  <p class="lead">除錯求助階梯：自檢 → 分層提示／AI 助教 → 同儕互檢 → 老師。提示一層一層打開：先觀察、再猜原因、最後動手驗證。答案要靠你量出來。</p>
+  <div class="narrow">
+    <div class="card" id="h1">
+      <h3>第一步　認識問題</h3>
+      <div class="grid2">
+        <label class="fl">目前在哪個階段<select id="h-stage"></select></label>
+        <label class="fl">發生了什麼現象<select id="h-sym"></select></label>
+      </div>
+      <label class="fl">用三用電錶量到的電池電壓（V，還沒量可留空）<input id="h-volt" inputmode="decimal" autocomplete="off"></label>
+      <fieldset><legend>我已經檢查過</legend><div class="choice" id="h-done"></div></fieldset>
+      <label class="fl">把問題描述清楚：哪個元件、在什麼情況下、量到什麼？<textarea id="h-desc" placeholder="例如：打開開關後 5 顆 LED 都不亮，拍手也沒反應。電池量到 2.9 V，佈線圖比對過。"></textarea></label>
+      <div class="meter" id="h-meter"></div>
+      <div class="row"><button class="btn" id="h-start">開始分層引導</button><span class="note" id="h-msg"></span></div>
+    </div>
+    <div class="card" id="h2" hidden></div>
+    <div class="card" id="h3" hidden>
+      <h3>第三步　記錄修正</h3>
+      <label class="fl">我做了什麼修正？<textarea id="h-fix"></textarea></label>
+      <fieldset><legend>修正後再測一次</legend><div class="choice"><label><input type="radio" name="h-re" value="正常">正常了</label><label><input type="radio" name="h-re" value="仍不正常">仍不正常</label></div></fieldset>
+      <label class="fl">下次遇到類似的問題，我會先檢查什麼？為什麼？<textarea id="h-ref"></textarea></label>
+      <div class="row"><button class="btn" id="h-save">存入我的歷程</button><span class="note" id="h-smsg"></span></div>
+    </div>
+  </div>
+</main>
+
+<main id="v-clinic" class="view" hidden>
+  <h2>故障診斷挑戰</h2>
+  <p class="lead">這些是別人的派對燈病例。每次檢查前，先說出你懷疑的原因；找到原因後，用檢查結果當證據。全班至少完成 1 題。</p>
+  <div id="k-list" class="cases"></div>
+  <div id="k-run"></div>
+</main>
+
+<main id="v-peer" class="view" hidden>
+  <h2>小助教紀錄</h2>
+  <p class="lead">你的作品一次就成功了？試著用「問問題」的方式帶同學找原因，不要直接幫他修。好的小助教就像好的 AI 助教。</p>
+  <div class="card narrow">
+    <div class="grid2">
+      <label class="fl">協助的同學代號<input id="p-peer" autocomplete="off"></label>
+      <label class="fl">他的作品出現什麼現象<input id="p-sym" autocomplete="off"></label>
+    </div>
+    <label class="fl">我問了他哪些問題？（至少兩個，一行一個）<textarea id="p-q" placeholder="例如：你量過電池電壓嗎？&#10;不亮的那顆 LED，長腳朝哪邊？"></textarea></label>
+    <label class="fl">我們一起做了哪些檢查或量測？<textarea id="p-chk"></textarea></label>
+    <label class="fl">結果：找到的原因與修正方式<textarea id="p-res"></textarea></label>
+    <label class="fl">當小助教，我學到了什麼？<textarea id="p-learn"></textarea></label>
+    <div class="row"><button class="btn" id="p-save">存入我的歷程</button><span class="note" id="p-msg"></span></div>
+  </div>
+</main>
+
+<main id="v-mine" class="view" hidden>
+  <h2>我的歷程</h2>
+  <p class="lead" id="m-lead"></p>
+  <div class="card"><h3>已存的紀錄</h3><ul class="recs" id="m-list"></ul></div>
+  <div class="card narrow">
+    <h3>期末反思</h3>
+    <label class="fl">這次實作中，我遇到或診斷過最重要的一個問題是什麼？我怎麼找到原因？<textarea id="r1"></textarea></label>
+    <label class="fl">我怎麼判斷 AI 或提示的建議可不可信？舉一個採納或不採納的例子。<textarea id="r2"></textarea></label>
+    <label class="fl">下次做電子電路時，我的排查順序會是什麼？<textarea id="r3"></textarea></label>
+    <div class="row"><button class="btn" id="r-save">存入反思</button></div>
+  </div>
+  <div class="card narrow">
+    <h3>交給老師</h3>
+    <p class="note">紀錄只存在這台裝置的瀏覽器。請下載歷程檔上傳到老師指定的地方（例如 Google Classroom），或複製紀錄文字交給老師。共用電腦離開前請按「換人使用」。</p>
+    <div class="row"><button class="btn" id="m-dl">下載我的歷程檔</button><button class="btn ghost" id="m-cp">複製紀錄文字</button><button class="btn ghost" id="m-out">換人使用</button></div>
+    <div id="m-msg" class="note" style="margin-top:8px"></div>
+    <div class="export" id="m-exp" hidden><label class="fl">若無法下載，請全選複製下面的文字交給老師<textarea readonly id="m-txt"></textarea></label></div>
+  </div>
+</main>
+
+<footer>生活科技｜節奏派對燈｜請使用代號，不要輸入真實姓名或個人資料。AI 的建議可能出錯，一律以實測為準。</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="data.js"></script>
+<script src="core.js"></script>
+<script src="lessons.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
