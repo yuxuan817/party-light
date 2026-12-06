@@ -18,7 +18,7 @@ $("#sid").addEventListener("change", () => { me.sid = $("#sid").value.replace(/[
 const ST = [
   { k: "u1", a: "單元一", b: "認識元件", x: 60, y: 170, h: "#u1", d: "半導體、電晶體與水龍頭比喻。" },
   { k: "u2", a: "單元二", b: "電路體驗", x: 172, y: 170, h: "#u2", d: "Tinkercad 模擬與麵包板接線。" },
-  { k: "layout", a: "銲接前", b: "佈線圖檢核", x: 285, y: 170, h: "#check", tab: "layout", d: "銲接前核對佈線圖的方向、極性與腳位。" },
+  { k: "layout", a: "銲接前", b: "布線圖檢核", x: 285, y: 170, h: "#check", tab: "layout", d: "銲接前核對布線圖的方向、極性與腳位。" },
   { k: "power", a: "通電前", b: "六項自檢", x: 398, y: 170, h: "#check", tab: "power", d: "通電前用三用電錶留下量測證據。" },
   { k: "help", a: "卡關", b: "求助", x: 553, y: 75, h: "#help", d: "通電不正常？分層提示陪你一步步找原因。", above: 1 },
   { k: "peer", a: "小助教", b: "紀錄", x: 553, y: 265, h: "#peer", d: "一次就成功？用提問帶同學除錯。" },
