@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>節奏派對燈卡關小幫手｜教師端</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="board">
+  <div class="top">
+    <a class="brand" href="#grade">節奏派對燈卡關小幫手<small>教師端</small></a>
+  </div>
+  <nav class="main" aria-label="教師端導覽">
+    <a href="#grade">評分與歷程</a><a href="#rubric">評分規準</a><a href="#keys">解答與提示庫</a><a href="#plan">課程與使用說明</a>
+  </nav>
+</header>
+
+<main id="v-grade" class="view">
+  <h2>學習歷程與評量</h2>
+  <p class="lead">匯入學生交來的歷程檔後，系統依規準算出各向度的「建議分數」，最後分數由老師決定。卡關次數與提示層級不計入分數。</p>
+  <div class="card">
+    <div class="row" style="margin-top:0"><button class="btn" id="t-filebtn">匯入歷程檔（可多選）</button><input type="file" id="t-file" accept=".json,application/json,text/plain" multiple hidden><button class="btn ghost" id="t-demo">載入範例資料</button><button class="btn ghost" id="t-clear">清空</button></div>
+    <label class="fl">或貼上學生複製的紀錄文字<textarea id="t-paste" placeholder="貼上一位或多位學生的紀錄文字"></textarea></label>
+    <div class="row"><button class="btn ghost sm" id="t-add">加入貼上的紀錄</button><span class="note" id="t-msg"></span></div>
+    <p class="note">匯入的資料與評分只存在這台電腦的瀏覽器。換電腦前請先下載評分表。</p>
+  </div>
+  <div id="t-over"></div>
+  <div class="card" id="t-tablecard" hidden>
+    <h3>逐位評分</h3>
+    <p class="note">點學生代號展開他的證據、學習單與評語欄。括號內為系統建議分。</p>
+    <div class="scroll"><table id="t-table"></table></div>
+    <div class="row"><button class="btn" id="t-save">儲存評分</button><button class="btn ghost" id="t-csv">下載評分表（CSV）</button><span class="note" id="t-smsg"></span></div>
+    <div class="export" id="t-exp" hidden><label class="fl">若無法下載，請全選複製下面的文字，貼到試算表<textarea readonly id="t-txt"></textarea></label></div>
+  </div>
+</main>
+
+<main id="v-rubric" class="view" hidden>
+  <h2>評分規準</h2>
+  <p class="lead">回應「學生沒有卡關要怎麼評分」：評量的是排查與驗證的能力，不是有沒有遇到問題。四個向度都能從任何一條證據路徑取得證據。</p>
+  <div class="card">
+    <h3>三個原則</h3>
+    <ul class="rules">
+      <li><b>卡關不加分，一次成功也不吃虧。</b>每位學生都有同樣分量的證據來源。</li>
+      <li><b>提示層級不扣分。</b>看了幾層提示只代表需要多少支援，作為教學調整的參考。</li>
+      <li><b>以實測為準。</b>採納或排除提示列出的原因，都要有量測、規格或圖面的理由。</li>
+    </ul>
+  </div>
+  <div class="card"><h3>四向度規準（每向度 1～4 分）</h3><div class="scroll" id="rub-t"></div>
+    <p class="note">等第換算（四向度平均）：A ≥ 3.5、B ≥ 3.0、C ≥ 2.5、D ≥ 1.75，其餘為 E。</p></div>
+  <div class="card"><h3>證據從哪裡來</h3><div class="scroll" id="ev-map"></div>
+    <p class="note">系統取每個向度在各路徑中的最高表現作為建議分；建議分只是起點，老師可直接調整。</p></div>
+</main>
+
+<main id="v-keys" class="view" hidden>
+  <h2>解答與提示庫</h2>
+  <p class="lead">這一頁只在教師端，學生端看不到。可用來備課、巡堂時快速判斷。開課前請把提示庫看過一次，確認內容和上課教的一致。</p>
+  <div class="card" id="k-circuit"></div>
+  <div class="card"><h3>故障診斷挑戰：病例解答</h3><div class="scroll" id="k-cases"></div></div>
+  <div class="card"><h3>卡關求助：分層提示庫總覽</h3><p class="note">學生每一層都要先寫下自己的觀察或假設，才能打開下一層。</p><div id="k-hints"></div></div>
+</main>
+
+<main id="v-plan" class="view" hidden>
+  <h2>課程與使用說明</h2>
+  <p class="lead">13 節課、585 分鐘，四個單元；學生端的「課程單元」依授課簡報整理，學習工具依單元嵌入。</p>
+  <div class="card"><h3>課程架構與平台對應</h3><div class="scroll" id="p-units"></div></div>
+  <div class="card">
+    <h3>除錯求助階梯（單元三）</h3>
+    <ol>
+      <li><b>自檢</b>：學生對照六種功能問題與「通電前六項自檢」。</li>
+      <li><b>分層提示</b>：觀察 → 診斷 → 驗證，每一層先寫下自己的回答，才能打開下一層；提示只給方向，不給答案。</li>
+      <li><b>同儕互檢</b>：一次成功的學生擔任小助教，以提問引導，留下小助教紀錄。</li>
+      <li><b>教師介入</b>：學生帶著紀錄求助；元件發燙、焦味時直接跳到這一步。</li>
+    </ol>
+  </div>
+  <div class="card">
+    <h3>學生資料怎麼交到老師手上</h3>
+    <ol>
+      <li>把<b>學生端連結</b>給學生（不要給教師端連結）。</li>
+      <li>學生在右上角輸入<b>代號</b>（例如座號），不輸入真實姓名。</li>
+      <li>紀錄存在學生使用的那台裝置。期末或每單元結束時，學生在「我的歷程」按<b>下載我的歷程檔</b>，上傳到 Google Classroom 等指定位置；無法下載時改用「複製紀錄文字」。</li>
+      <li>老師在「評分與歷程」<b>一次匯入多個歷程檔</b>，或貼上紀錄文字；同一筆紀錄重複匯入不會重複計算，學生更新過的學習單會覆蓋舊版。</li>
+      <li>調整分數、寫評語後按「儲存評分」，再<b>下載評分表（CSV）</b>存檔。</li>
+    </ol>
+    <p class="note">共用電腦：學生離開前在「我的歷程」按「換人使用」，下一位輸入自己的代號後只會看到自己的紀錄。</p>
+  </div>
+  <div class="card">
+    <h3>為什麼用分層提示，不用生成式 AI</h3>
+    <ul class="rules">
+      <li><b>內容不超出上課範圍。</b>每一則提示都由教師依授課簡報撰寫並檢核，不會出現 AI 憑空編造、和上課內容不一致的說明。</li>
+      <li><b>每位學生都能用。</b>不需要帳號，也沒有年齡限制，全班使用同一套提示，評分基準一致。</li>
+      <li><b>限制：只涵蓋預先想到的問題。</b>提示列出的原因都排除時，系統會引導學生帶著紀錄找小助教或老師。遇到新的問題，教師可以補進提示庫（<code>data.js</code> 的 STAGES）。</li>
+    </ul>
+  </div>
+</main>
+
+<footer>教師端｜節奏派對燈卡關小幫手｜學生資料僅以代號呈現，存於本機瀏覽器，不會上傳。</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="data.js"></script>
+<script src="core.js"></script>
+<script src="teacher.js"></script>
+</body>
+</html>
